@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+:root {
+    --note-bg: #fffbe6; /* Light yellow/cream color for notes */
+    --note-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --header-bg: #4a4a4a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+/* Header Styling */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ccc;
+}
+
+h1 {
+    color: var(--header-bg);
+}
+
+.add-note-btn {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-note-btn:hover {
+    background-color: #4cae4c;
+}
+
+/* ---------------------------------
+   Notes Grid (Responsive Layout)
+   --------------------------------- */
+.notes-grid {
+    display: grid;
+    /* This creates a fluid grid: auto-fit fills the space, minmax ensures notes are between 250px and 1fr wide */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding-bottom: 50px; /* Space for scrolling */
+}
+
+/* ---------------------------------
+   Individual Note Styling
+   --------------------------------- */
+.note {
+    background-color: var(--note-bg);
+    box-shadow: var(--note-shadow);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    transition: box-shadow 0.3s;
+}
+
+.note:hover {
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.note-header {
+    display: flex;
+    justify-content: flex-end;
+    background-color: #f7f3d4; /* Slightly darker header */
+    padding: 8px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #cc0000;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+.note-content {
+    flex-grow: 1;
+    padding: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap; 
+    overflow-y: auto; 
+}
+
+.note-textarea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    background-color: var(--note-bg);
+    outline: none;
+    padding: 0;
+}
